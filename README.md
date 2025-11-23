@@ -71,8 +71,7 @@ python run_all.py
 
 ### Make Predictions
 ```bash
-python src/06_predict.py              # Simple predictions
-python src/06_predict_advanced.py     # Advanced 4-method tool
+python src/05_predict.py     # Advanced 4-method tool
 ```
 
 **Example prediction:**
@@ -203,7 +202,7 @@ pip install --upgrade pandas numpy matplotlib seaborn scikit-learn openpyxl
 ## Advanced Customization
 
 ### Change Training Period
-Edit `src/05_regression_models.py`:
+Edit `src/04_regression_models.py`:
 ```python
 train = df[df['Date'] < '2015-01-01']  # Train up to 2015
 test = df[df['Date'] >= '2015-01-01']   # Test from 2015
@@ -217,7 +216,7 @@ df_monthly = df[['Date', 'Crude oil, average', 'Copper', 'Gold',
 ```
 
 ### Adjust Model Parameters
-Edit `src/05_regression_models.py`:
+Edit `src/04_regression_models.py`:
 ```python
 rf = RandomForestRegressor(
     n_estimators=200,      # More trees

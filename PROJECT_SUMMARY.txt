@@ -90,8 +90,7 @@ REPORTS:
 - accuracy.csv (model comparison)
 
 TOOLS:
-- 06_predict.py (simple predictions)
-- 06_predict_advanced.py (4-method tool)
+- 05_predict.py (4-method tool)
 
 KEY FINDINGS
 ============
@@ -108,13 +107,12 @@ COMPLETE PIPELINE:
 
 INDIVIDUAL STEPS:
   python src/01_extract_monthly.py
-  python src/03_merge_inflation.py
-  python src/04_visualization.py
-  python src/05_regression_models.py
+  python src/02_merge_inflation.py
+  python src/03_visualization.py
+  python src/04_regression_models.py
 
 PREDICTIONS:
-  python src/06_predict.py              # Simple
-  python src/06_predict_advanced.py     # Advanced
+  python src/05_predict.py              
 
 REQUIREMENTS
 ============

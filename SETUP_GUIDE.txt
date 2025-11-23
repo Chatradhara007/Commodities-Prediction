@@ -106,11 +106,10 @@ CS CBP/
 │
 ├── src/                                  ← PYTHON SCRIPTS
 │   ├── 01_extract_monthly.py
-│   ├── 02_extract_annual.py
-│   ├── 03_merge_inflation.py
-│   ├── 04_visualization.py
-│   ├── 05_regression_models.py
-│   └── 06_predict.py
+│   ├── 02_merge_inflation.py
+│   ├── 03_visualization.py
+│   ├── 04_regression_models.py
+│   └── 05_predict.py
 │
 ├── outputs/                              ← AUTO-GENERATED
 │   ├── graphs/
@@ -138,20 +137,17 @@ STEP-BY-STEP:
 1. Extract monthly data:
    python src/01_extract_monthly.py
 
-2. Extract annual data:
-   python src/02_extract_annual.py
+2. Merge with inflation:
+   python src/02_merge_inflation.py
 
-3. Merge with inflation:
-   python src/03_merge_inflation.py
+3. Create visualizations:
+   python src/03_visualization.py
 
-4. Create visualizations:
-   python src/04_visualization.py
+4. Train models:
+   python src/04_regression_models.py
 
-5. Train models:
-   python src/05_regression_models.py
-
-6. Make predictions:
-   python src/06_predict.py
+5. Make predictions:
+   python src/05_predict.py
 
 ================================================================================
 PART 5: VERIFYING SUCCESS
@@ -160,15 +156,12 @@ PART 5: VERIFYING SUCCESS
 After running, you should have:
 
 ✓ data/processed/monthly_final.csv
-✓ data/processed/annual_final.csv
 ✓ outputs/graphs/01_monthly_timeseries.png
 ✓ outputs/graphs/02_annual_inflation.png
 ✓ outputs/graphs/03_correlation_heatmap.png
 ✓ outputs/graphs/04_scatter_regression.png
 ✓ outputs/models/rf_monthly.pkl
-✓ outputs/models/rf_annual.pkl
 ✓ outputs/models/lr_monthly.pkl
-✓ outputs/models/lr_annual.pkl
 ✓ outputs/reports/model_accuracy.csv
 
 Open model_accuracy.csv to see accuracy scores!
@@ -199,7 +192,7 @@ SOLUTION: Run as administrator
 PROBLEM: Empty graphs or errors
 SOLUTION: Check data files
   - Open Excel files to verify they're not corrupted
-  - Check sheet names: "Monthly Prices", "Annual Prices"
+  - Check sheet names: "Monthly Prices"
   - Re-download from World Bank if needed
 
 ================================================================================
