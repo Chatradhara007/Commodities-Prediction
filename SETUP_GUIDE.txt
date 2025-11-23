@@ -1,0 +1,245 @@
+
+================================================================================
+COMPLETE SETUP GUIDE - COMMODITY INFLATION ANALYSIS
+================================================================================
+
+This guide will walk you through setting up and running the entire project.
+
+================================================================================
+PART 1: SYSTEM REQUIREMENTS
+================================================================================
+
+REQUIRED SOFTWARE:
+1. Python 3.10 or higher
+   Download: https://www.python.org/downloads/
+
+2. VS Code (recommended) or any text editor
+   Download: https://code.visualstudio.com/
+
+3. Command Prompt / Terminal access
+
+REQUIRED DATA FILES:
+1. CMO-Historical-Data-Monthly.xlsx (from World Bank)
+2. CMO-Historical-Data-Annual.xlsx (from World Bank)
+
+Optional:
+3. CMO-Pink-Sheet-May-2025.pdf (for reference)
+
+================================================================================
+PART 2: INSTALLATION STEPS
+================================================================================
+
+STEP 1: Install Python
+-----------------------
+Windows:
+1. Download Python from python.org
+2. Run installer
+3. ✓ CHECK "Add Python to PATH"
+4. Click "Install Now"
+5. Verify: Open Command Prompt, type: python --version
+
+Mac/Linux:
+1. Python usually pre-installed
+2. Verify: Open Terminal, type: python3 --version
+3. If not installed: brew install python3 (Mac) or apt-get install python3 (Linux)
+
+STEP 2: Download Project Files
+-------------------------------
+1. Download COMPLETE_ANALYSIS_PACKAGE.zip
+2. Extract to a folder (e.g., C:\Users\YourName\Documents\CS CBP)
+3. You should see:
+   - data/ folder
+   - src/ folder
+   - outputs/ folder
+   - run_all.py
+   - requirements.txt
+   - README.md
+
+STEP 3: Get World Bank Data
+----------------------------
+Option A: You already have the files
+→ Copy CMO-Historical-Data-Monthly.xlsx to data/raw/
+→ Copy CMO-Historical-Data-Annual.xlsx to data/raw/
+
+Option B: Download from World Bank
+1. Go to: https://www.worldbank.org/commodities
+2. Click "Download Data"
+3. Download "Historical Data - Monthly" (Excel)
+4. Download "Historical Data - Annual" (Excel)
+5. Save to data/raw/ folder
+
+STEP 4: Install Python Packages
+--------------------------------
+1. Open Command Prompt / Terminal
+2. Navigate to project folder:
+   cd "C:\Users\YourName\Documents\CS CBP"
+
+3. Install packages:
+   pip install -r requirements.txt
+
+   This installs:
+   - pandas (data processing)
+   - numpy (numerical operations)
+   - matplotlib (plotting)
+   - seaborn (advanced plots)
+   - scikit-learn (machine learning)
+   - openpyxl (Excel reading)
+
+4. Verify installation:
+   python -c "import pandas; print('Success!')"
+
+================================================================================
+PART 3: FOLDER STRUCTURE
+================================================================================
+
+After setup, your folder should look like:
+
+CS CBP/
+│
+├── data/
+│   ├── raw/                              ← YOU PUT FILES HERE
+│   │   ├── CMO-Historical-Data-Monthly.xlsx
+│   │   └── CMO-Historical-Data-Annual.xlsx
+│   │
+│   ├── processed/                        ← AUTO-GENERATED
+│   └── predictions/                      ← AUTO-GENERATED
+│
+├── src/                                  ← PYTHON SCRIPTS
+│   ├── 01_extract_monthly.py
+│   ├── 02_extract_annual.py
+│   ├── 03_merge_inflation.py
+│   ├── 04_visualization.py
+│   ├── 05_regression_models.py
+│   └── 06_predict.py
+│
+├── outputs/                              ← AUTO-GENERATED
+│   ├── graphs/
+│   ├── models/
+│   └── reports/
+│
+├── run_all.py                            ← MAIN SCRIPT
+├── requirements.txt
+├── README.md
+└── SETUP_GUIDE.txt                       ← YOU ARE HERE
+
+================================================================================
+PART 4: RUNNING THE ANALYSIS
+================================================================================
+
+QUICK START (Recommended):
+--------------------------
+1. Open Command Prompt in project folder
+2. Run: python run_all.py
+3. Wait 30-60 seconds
+4. Check outputs/ folder for results
+
+STEP-BY-STEP:
+-------------
+1. Extract monthly data:
+   python src/01_extract_monthly.py
+
+2. Extract annual data:
+   python src/02_extract_annual.py
+
+3. Merge with inflation:
+   python src/03_merge_inflation.py
+
+4. Create visualizations:
+   python src/04_visualization.py
+
+5. Train models:
+   python src/05_regression_models.py
+
+6. Make predictions:
+   python src/06_predict.py
+
+================================================================================
+PART 5: VERIFYING SUCCESS
+================================================================================
+
+After running, you should have:
+
+✓ data/processed/monthly_final.csv
+✓ data/processed/annual_final.csv
+✓ outputs/graphs/01_monthly_timeseries.png
+✓ outputs/graphs/02_annual_inflation.png
+✓ outputs/graphs/03_correlation_heatmap.png
+✓ outputs/graphs/04_scatter_regression.png
+✓ outputs/models/rf_monthly.pkl
+✓ outputs/models/rf_annual.pkl
+✓ outputs/models/lr_monthly.pkl
+✓ outputs/models/lr_annual.pkl
+✓ outputs/reports/model_accuracy.csv
+
+Open model_accuracy.csv to see accuracy scores!
+
+================================================================================
+PART 6: TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "python not recognized"
+SOLUTION: Add Python to PATH
+  Windows: Reinstall Python, check "Add to PATH"
+  Mac/Linux: Use python3 instead of python
+
+PROBLEM: "No module named 'pandas'"
+SOLUTION: Install packages
+  pip install -r requirements.txt
+
+PROBLEM: "Excel file not found"
+SOLUTION: Check file location
+  - Files must be in data/raw/
+  - Exact names: CMO-Historical-Data-Monthly.xlsx
+  - Create data/raw/ folder if missing
+
+PROBLEM: "Permission denied"
+SOLUTION: Run as administrator
+  Right-click Command Prompt → Run as administrator
+
+PROBLEM: Empty graphs or errors
+SOLUTION: Check data files
+  - Open Excel files to verify they're not corrupted
+  - Check sheet names: "Monthly Prices", "Annual Prices"
+  - Re-download from World Bank if needed
+
+================================================================================
+PART 7: NEXT STEPS
+================================================================================
+
+After successful setup:
+
+1. Review outputs/reports/model_accuracy.csv
+   → See which model performs best
+
+2. Look at graphs in outputs/graphs/
+   → Understand commodity-inflation relationships
+
+3. Try predictions:
+   python src/06_predict.py
+   → Enter different commodity prices
+
+4. Read README.md
+   → Learn about model interpretation
+
+5. Modify scripts for your needs
+   → Add more commodities
+   → Change date ranges
+   → Adjust model parameters
+
+================================================================================
+SUPPORT
+================================================================================
+
+Data Issues:
+→ Visit https://www.worldbank.org/commodities
+
+Python Issues:
+→ Visit https://www.python.org/doc/
+
+Package Issues:
+→ Search package name + "documentation"
+
+Project Issues:
+→ Review README.md and this guide
+
+================================================================================
