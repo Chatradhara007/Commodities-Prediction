@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 """
-Master pipeline - runs entire analysis
+Master pipeline - Monthly data analysis
+Runs complete commodity-inflation analysis using monthly data
 """
 import subprocess
 import sys
 
 scripts = [
     ('src/01_extract_monthly.py', 'Extract Monthly Data'),
-    ('src/02_extract_annual.py', 'Extract Annual Data'),
-    ('src/03_merge_inflation.py', 'Merge with Inflation'),
-    ('src/04_visualization.py', 'Create Visualizations'),
-    ('src/05_regression_models.py', 'Train Models & Report Accuracy'),
-    ('src/06_predict.py', 'Prediction Tool')
+    ('src/02_merge_inflation.py', 'Merge with Inflation'),
+    ('src/03_visualization.py', 'Create Visualizations'),
+    ('src/04_regression_models.py', 'Train Models & Report Accuracy'),
 ]
 
 print("="*80)
 print("COMMODITY-INFLATION ANALYSIS PIPELINE")
-print("Using ALL 3 World Bank files + Real US CPI Data")
+print("Monthly Data Analysis (1960-2025)")
 print("="*80)
 
-for i, (script, desc) in enumerate(scripts[:-1], 1):  # Skip prediction tool in auto-run
-    print(f"\n[{i}/5] {desc}...")
+for i, (script, desc) in enumerate(scripts, 1):
+    print(f"\n[{i}/4] {desc}...")
     result = subprocess.run([sys.executable, script], capture_output=True, text=True)
     if result.returncode != 0:
         print(f"ERROR in {script}:")
@@ -32,8 +31,9 @@ print("\n" + "="*80)
 print("PIPELINE COMPLETE!")
 print("="*80)
 print("\nOutputs:")
+print("  Data: data/processed/monthly_final.csv")
 print("  Graphs: outputs/graphs/")
 print("  Models: outputs/models/")
-print("  Reports: outputs/reports/model_accuracy.csv")
+print("  Reports: outputs/reports/accuracy.csv")
 print("\nRun predictions:")
-print("  python src/06_predict.py")
+print("  python src/05_predict.py")
