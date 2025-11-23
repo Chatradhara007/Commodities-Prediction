@@ -28,11 +28,11 @@ CS CBP/
 │
 ├── src/
 │   ├── 01_extract_monthly.py        # Extract monthly data
-│   ├── 03_merge_inflation.py        # Merge with CPI inflation
-│   ├── 04_visualization.py          # Create 10 visualizations
-│   ├── 05_regression_models.py      # Train regression models
-│   ├── 06_predict.py                # Simple prediction tool
-│   └── 06_predict_advanced.py       # Advanced 4-method predictor
+│   ├── 02_merge_inflation.py        # Merge with CPI inflation
+│   ├── 03_visualization.py          # Create 10 visualizations
+│   ├── 04_regression_models.py      # Train regression models
+│   ├── 05_predict.py                # Advanced 4-method predictor
+│   
 │
 ├── outputs/
 │   ├── graphs/                      # 10 visualization graphs
